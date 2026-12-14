@@ -1,22 +1,936 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Clock Challenge</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="theme-color" content="#071A38">
+  <title>DigiCraft Studios | Code. Create. Innovate.</title>
+
+  <style>
+    :root {
+      --navy: #071A38;
+      --blue: #0B2D5C;
+      --cyan: #00C8FF;
+      --white: #ffffff;
+      --muted: #64748b;
+      --light: #f4f8fc;
+      --border: #e2eaf2;
+      --success: #087f5b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--navy);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .brand span {
+      color: var(--cyan);
+    }
+
+    nav {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--cyan);
+    }
+
+    .nav-button, .primary-button {
+      background: var(--cyan);
+      color: var(--navy);
+      border: none;
+      border-radius: 9px;
+      padding: 13px 21px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-block;
+      transition: .2s;
+    }
+
+    .nav-button:hover, .primary-button:hover {
+      background: #66ddff;
+      transform: translateY(-2px);
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(0,200,255,.18), transparent 30%),
+        linear-gradient(125deg, var(--navy), var(--blue));
+      color: white;
+      padding: 85px 0 75px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-size: clamp(39px, 6vw, 65px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .hero-description {
+      color: #d4e2f2;
+      max-width: 540px;
+      margin-bottom: 30px;
+      font-size: 17px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .secondary-button {
+      display: inline-block;
+      color: white;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 9px;
+      padding: 12px 20px;
+      font-weight: 700;
+    }
+
+    .secondary-button:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* Dedicated 16:9 logo space */
+    .logo-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 2px dashed rgba(0,200,255,.7);
+      border-radius: 20px;
+      background: rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 15px;
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .logo-placeholder {
+      text-align: center;
+      color: #d5e8f5;
+      font-size: 14px;
+    }
+
+    .logo-placeholder strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 8px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(29px, 4vw, 42px);
+      letter-spacing: -1px;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+    }
+
+    .services {
+      background: var(--light);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 27px;
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      transition: .2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--cyan);
+      box-shadow: 0 14px 35px rgba(7,26,56,.08);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #e6f9ff;
+      color: var(--blue);
+      font-size: 23px;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 19px;
+      margin-bottom: 9px;
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      color: var(--blue);
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .price small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .order-section {
+      background: white;
+    }
+
+    .order-layout {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 45px;
+      align-items: start;
+    }
+
+    .order-info {
+      background: var(--navy);
+      color: white;
+      border-radius: 18px;
+      padding: 32px;
+    }
+
+    .order-info h3 {
+      font-size: 27px;
+      margin-bottom: 14px;
+    }
+
+    .order-info p {
+      color: #c8d8e9;
+      margin-bottom: 22px;
+    }
+
+    .info-line {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin: 17px 0;
+      color: #e7f3ff;
+      font-size: 14px;
+    }
+
+    .info-line span {
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .order-form {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 12px 35px rgba(7,26,56,.05);
+    }
+
+    .order-form h3 {
+      font-size: 25px;
+      margin-bottom: 6px;
+    }
+
+    .form-intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d8e2ed;
+      border-radius: 9px;
+      outline: none;
+      background: #fbfdff;
+      color: var(--navy);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,200,255,.12);
+    }
+
+    .form-group textarea {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    .selected-price {
+      padding: 13px 15px;
+      border-radius: 9px;
+      background: #eaf9ff;
+      color: var(--blue);
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 15px;
+      background: var(--cyan);
+      color: var(--navy);
+      border: 0;
+      border-radius: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit-button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .form-message {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 9px;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+
+    .form-message.success {
+      display: block;
+      background: #e7f8ef;
+      color: var(--success);
+    }
+
+    .form-message.error {
+      display: block;
+      background: #fff0f0;
+      color: #b42318;
+    }
+
+    .why-us {
+      background: var(--light);
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .benefit {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .benefit h3 {
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .benefit p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      background: #041126;
+      color: white;
+      padding: 35px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-content p {
+      color: #aebed0;
+      font-size: 13px;
+    }
+
+    .footer-brand {
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .footer-brand span {
+      color: var(--cyan);
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid, .order-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      .hero-grid {
+        gap: 35px;
+      }
+
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .benefits {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .navbar {
+        padding: 16px 0;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        width: 100%;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 60px 0;
+      }
+
+      .order-form, .order-info {
+        padding: 23px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-  <div class="clock-container">
-    <h1>🏆 Digital Clock</h1>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="#home">DigiCraft <span>Studios</span></a>
 
-    <div id="time">00:00:00</div>
-    <div id="date">Loading date...</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#order" class="nav-button">Place an Order</a>
+      </nav>
+    </div>
+  </header>
 
-    <button id="themeButton">🌙 Dark Mode</button>
-  </div>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Welcome to DigiCraft Studios</div>
 
-  <script src="script.js"></script>
+          <h1>We turn your ideas into <span>digital reality.</span></h1>
+
+          <p class="hero-description">
+            From professional portfolio websites to creative AI videos,
+            we help individuals and businesses build a stronger digital presence.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#order" class="primary-button">Start Your Project</a>
+            <a href="#services" class="secondary-button">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="logo-frame">
+          <!-- Replace YOUR_LOGO_IMAGE_URL with your hosted logo image URL -->
+          <img
+            src="logo.png"
+            alt="DigiCraft Studios logo"
+            
+
+         
+    
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">What We Do</div>
+          <h2>Our Digital Services</h2>
+          <p>
+            Creative digital solutions designed to help your ideas,
+            personal brand and business grow.
+          </p>
+        </div>
+
+        <div class="service-grid">
+
+          <article class="service-card">
+            <div class="service-icon">✦</div>
+            <h3>Portfolio Website</h3>
+            <p>
+              A professional personal website to showcase your skills,
+              projects, achievements and experience.
+            </p>
+            <div class="price">₦15,000</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▣</div>
+            <h3>Company Website</h3>
+            <p>
+              A modern website that presents your company,
+              services and business information professionally.
+            </p>
+            <div class="price">₦35,000</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">▶</div>
+            <h3>AI Advertising</h3>
+            <p>
+              Creative AI-powered advertising videos of up to
+              2 minutes to promote your products or services.
+            </p>
+            <div class="price">₦40,000</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">✧</div>
+            <h3>AI Animation</h3>
+            <p>
+              Engaging AI-generated animated videos of up to
+              1 minute for storytelling and creative projects.
+            </p>
+            <div class="price">₦25,000</div>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>Website Uploading &amp; Deployment</h3>
+            <p>
+              Get your existing website uploaded and published
+              online. Contact us for a price based on your project.
+            </p>
+            <div class="price">Contact for price</div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="order-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Let's Work Together</div>
+          <h2>Start Your Project</h2>
+          <p>
+            Tell us what you need. Submit your project details
+            and our team will review your request.
+          </p>
+        </div>
+
+        <div class="order-layout">
+          <div class="order-info">
+            <h3>Have an idea?</h3>
+            <p>
+              Let's turn it into something amazing.
+              Choose a service and tell us about your project.
+            </p>
+
+            <div class="info-line">
+              <span>01.</span>
+              Choose the service you need.
+            </div>
+
+            <div class="info-line">
+              <span>02.</span>
+              Tell us about your project.
+            </div>
+
+            <div class="info-line">
+              <span>03.</span>
+              Submit your order for review.
+            </div>
+
+            <div class="info-line">
+              <span>04.</span>
+              We will contact you using your phone number.
+            </div>
+          </div>
+
+          <form class="order-form" id="orderForm">
+            <h3>Place an Order</h3>
+            <p class="form-intro">
+              Fill in the details below to submit your project request.
+            </p>
+
+            <div class="form-group">
+              <label for="customerName">Your Full Name *</label>
+              <input
+                type="text"
+                id="customerName"
+                name="name"
+                placeholder="Enter your full name"
+                maxlength="100"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhone">Phone Number *</label>
+              <input
+                type="tel"
+                id="customerPhone"
+                name="phone"
+                placeholder="e.g. 08012345678"
+                maxlength="30"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="service">Choose a Service *</label>
+              <select id="service" name="service" required>
+                <option value="">Select a service</option>
+                <option value="Portfolio Website">Portfolio Website — ₦15,000</option>
+                <option value="Company Website">Company Website — ₦35,000</option>
+                <option value="AI Advertising">AI Advertising — ₦40,000</option>
+                <option value="AI Animation">AI Animation — ₦25,000</option>
+                <option value="Website Uploading & Deployment">
+                  Website Uploading &amp; Deployment — Contact for price
+                </option>
+              </select>
+            </div>
+
+            <div class="selected-price" id="selectedPrice">
+              Select a service to see its price.
+            </div>
+
+            <div class="form-group">
+              <label for="description">Describe Your Project</label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Tell us what you want us to create..."
+                maxlength="2000"
+              ></textarea>
+            </div>
+
+            <button type="submit" class="submit-button" id="submitButton">
+              Submit Project Order
+            </button>
+
+            <div
+              id="formMessage"
+              class="form-message"
+              role="status"
+              aria-live="polite"
+            ></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="why-us" id="why-us">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">The DigiCraft Difference</div>
+          <h2>Why Choose Us?</h2>
+          <p>
+            We combine creativity, technology and attention to detail
+            to bring your ideas to life.
+          </p>
+        </div>
+
+        <div class="benefits">
+          <div class="benefit">
+            <h3>Creative Solutions</h3>
+            <p>
+              We approach every project with fresh ideas
+              and thoughtful design.
+            </p>
+          </div>
+
+          <div class="benefit">
+            <h3>Modern Technology</h3>
+            <p>
+              We use modern digital tools to create
+              useful and engaging experiences.
+            </p>
+          </div>
+
+          <div class="benefit">
+            <h3>Customer Focus</h3>
+            <p>
+              Your project goals matter. We aim to understand
+              your needs before getting started.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <div class="footer-brand">DigiCraft <span>Studios</span></div>
+        <p>Code. Create. Innovate.</p>
+      </div>
+
+      <p>© <span id="year"></span> DigiCraft Studios. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // IMPORTANT: Paste your deployed Google Apps Script Web App URL here.
+    
+const API_URL = "https://script.google.com/macros/s/AKfycbzMbULb-uWtsvabY8N1mZ_IbN5S0jflr4-mLTzslmFCwSYK4uqWVO9leYk8RRRHZzqW/exec";
+
+
+    const SERVICE_PRICES = {
+      "Portfolio Website": 15000,
+      "Company Website": 35000,
+      "AI Advertising": 40000,
+      "AI Animation": 25000,
+      "Website Uploading & Deployment": "Contact for price"
+    };
+
+    const serviceSelect = document.getElementById("service");
+    const selectedPrice = document.getElementById("selectedPrice");
+    const orderForm = document.getElementById("orderForm");
+    const submitButton = document.getElementById("submitButton");
+    const formMessage = document.getElementById("formMessage");
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+    function formatPrice(price) {
+      if (typeof price !== "number") return price;
+
+      return "₦" + price.toLocaleString("en-NG");
+    }
+
+    serviceSelect.addEventListener("change", function () {
+      const service = this.value;
+
+      if (!service) {
+        selectedPrice.textContent = "Select a service to see its price.";
+        return;
+      }
+
+      selectedPrice.textContent =
+        "Service price: " + formatPrice(SERVICE_PRICES[service]);
+    });
+
+    function showMessage(message, type) {
+      formMessage.textContent = message;
+      formMessage.className = "form-message " + type;
+    }
+
+    orderForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const service = serviceSelect.value;
+      const description = document.getElementById("description").value.trim();
+
+      if (!name || !phone || !service) {
+        showMessage("Please complete all required fields.", "error");
+        return;
+      }
+
+      if (
+        
+const API_URL = "https://script.google.com/macros/s/AKfycbzMbULb-uWtsvabY8N1mZ_IbN5S0jflr4-mLTzslmFCwSYK4uqWVO9leYk8RRRHZzqW/exec";
+      ) {
+        showMessage(
+          "The website has not been connected to its order system yet. Please try again later.",
+          "error"
+        );
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting your order...";
+      formMessage.className = "form-message";
+      formMessage.textContent = "";
+
+      try {
+        const response = await fetch(API_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "submitOrder",
+            name: name,
+            phone: phone,
+            service: service,
+            description: description
+          })
+        });
+
+        const result = await response.json();
+
+        if (!result.success) {
+          throw new Error(result.message || "Unable to submit your order.");
+        }
+
+        showMessage(
+          "Your order was submitted successfully! Your order ID is " +
+          result.orderId +
+          ". Please keep this ID for reference.",
+          "success"
+        );
+
+        orderForm.reset();
+        selectedPrice.textContent = "Select a service to see its price.";
+
+      } catch (error) {
+        showMessage(
+          error.message || "Something went wrong. Please try again.",
+          "error"
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Project Order";
+      }
+    });
+  </script>
+
 </body>
 </html>
