@@ -3,162 +3,206 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>DigiCraft Studios | Create Your Vision</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DigiCraft Studios | Order a Service</title>
 
 <style>
 :root{
---navy:#071A38;
---blue:#0B2D5C;
---cyan:#00C8FF;
---white:#fff;
---bg:#f4f7fc;
---text:#172943;
---muted:#718096;
---border:#e3eaf3;
+  --navy:#071A38;
+  --blue:#0B2D5C;
+  --cyan:#00C8FF;
+  --white:#fff;
+  --bg:#f4f7fc;
+  --text:#17243a;
+  --muted:#738198;
+  --border:#e3eaf3;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-font-family:Arial,sans-serif;
-background:var(--bg);
-color:var(--text);
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
-button,input,select,textarea{font:inherit}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.container{width:min(1100px,92%);margin:auto}
 header{
-background:var(--navy);
-color:white;
-padding:20px 7%;
-display:flex;
-justify-content:space-between;
-align-items:center;
+  background:var(--navy);
+  color:white;
+  padding:19px 0;
 }
-.logo{font-size:22px;font-weight:800}
+.nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+.logo{font-size:23px;font-weight:900}
 .logo span{color:var(--cyan)}
-.nav-label{font-size:13px;color:#c5d7ed}
+.nav small{color:#b9cce4}
 .hero{
-background:linear-gradient(120deg,#071A38,#0B2D5C);
-padding:75px 7%;
-color:white;
+  background:linear-gradient(135deg,#071A38,#0B2D5C);
+  color:white;
+  padding:65px 0;
 }
 .hero h1{
-font-size:clamp(32px,5vw,52px);
-margin:0 0 15px;
+  font-size:clamp(32px,6vw,53px);
+  max-width:700px;
+  line-height:1.12;
+  margin:0 0 15px;
 }
-.hero p{
-color:#d0e2f7;
-max-width:600px;
-line-height:1.8;
+.hero h1 span{color:var(--cyan)}
+.hero p{color:#d5e2f3;line-height:1.7;max-width:650px}
+.tag{
+  display:inline-block;
+  background:#00c8ff20;
+  color:var(--cyan);
+  border:1px solid #00c8ff60;
+  padding:8px 13px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:18px;
 }
-.hero button{
-background:var(--cyan);
-color:var(--navy);
-margin-top:15px;
+.section{padding:45px 0}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{color:var(--navy);font-size:30px;margin:0 0 10px}
+.section-title p{color:var(--muted);line-height:1.6}
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:15px;
 }
-.container{
-max-width:950px;
-margin:35px auto;
-padding:0 18px;
+.service{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
 }
-.card{
-background:white;
-padding:27px;
-border-radius:16px;
-box-shadow:0 8px 30px #071a380d;
-margin-bottom:22px;
+.service h3{color:var(--navy);margin:0 0 12px}
+.price{font-size:23px;font-weight:900;color:var(--blue)}
+.service p{color:var(--muted);font-size:13px;line-height:1.6}
+.panel{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:28px;
+  margin-bottom:25px;
+  box-shadow:0 8px 30px #071a3808;
 }
-h2{color:var(--navy);margin-top:0}
-.subtitle{color:var(--muted);font-size:14px;line-height:1.7}
-label{
-display:block;
-font-weight:600;
-font-size:14px;
-margin:18px 0 8px;
+.panel h2{color:var(--navy);margin-top:0}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:17px;
 }
-input,select,textarea{
-width:100%;
-padding:14px;
-border:1px solid var(--border);
-border-radius:9px;
-background:white;
-outline:none;
+.field{margin-bottom:17px}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:8px;
+  color:var(--navy);
 }
-input:focus,select:focus,textarea:focus{
-border-color:var(--cyan);
+.field input,.field textarea,.field select{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:9px;
+  outline:none;
+  background:white;
 }
-textarea{min-height:100px;resize:vertical}
-button{
-border:0;
-padding:14px 20px;
-border-radius:9px;
-font-weight:bold;
-cursor:pointer;
-background:var(--blue);
-color:white;
+.field input:focus,.field textarea:focus,.field select:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px #00c8ff18;
 }
-button:disabled{opacity:.6;cursor:not-allowed}
-.primary{background:var(--blue);color:white;width:100%;margin-top:20px}
-.secondary{background:#eaf5ff;color:#07528a}
-.price{
-background:#effaff;
-padding:16px;
-border-radius:10px;
-margin-top:15px;
-color:#07528a;
-font-weight:bold;
+.field textarea{min-height:100px;resize:vertical}
+.field small{display:block;color:var(--muted);margin-top:6px}
+.full{grid-column:1/-1}
+.btn{
+  border:0;
+  padding:14px 20px;
+  border-radius:9px;
+  font-weight:800;
 }
-.hidden{display:none!important}
-.notice{
-padding:14px;
-border-radius:9px;
-margin-top:15px;
-font-size:14px;
-line-height:1.6;
+.btn-primary{background:var(--blue);color:white}
+.btn-primary:hover{background:var(--navy)}
+.btn-secondary{background:#eaf5ff;color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.price-note{font-size:13px;color:var(--muted);margin-top:8px}
+.notice{padding:13px;border-radius:9px;margin:15px 0;font-size:13px;line-height:1.5}
+.error{background:#fff0f0;color:#a51d1d}
+.info{background:#eaf7ff;color:#075a86}
+.success-box{
+  background:#e9f9f1;
+  border:1px solid #b9ebd0;
+  color:#08643d;
+  padding:22px;
+  border-radius:13px;
+  margin-bottom:22px;
 }
-.error{background:#fff0f0;color:#a52222}
-.success{background:#e7f9ef;color:#087443}
 .client-id{
-background:#e8faff;
-border:1px dashed var(--cyan);
-border-radius:13px;
-padding:22px;
-text-align:center;
-margin:20px 0;
+  background:white;
+  border:1px dashed #0b9561;
+  padding:14px;
+  border-radius:8px;
+  font-weight:900;
+  font-size:19px;
+  letter-spacing:1px;
+  overflow-wrap:anywhere;
 }
-.client-id strong{
-display:block;
-font-size:25px;
-color:#087fbc;
-margin:10px 0;
-overflow-wrap:anywhere;
+.question{
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
 }
-.question{margin-bottom:20px}
-.progress{
-height:7px;
-background:#e8edf5;
-border-radius:10px;
-overflow:hidden;
-margin:15px 0;
+.question label{
+  display:block;
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:10px;
+  color:var(--navy);
 }
-.progress span{
-display:block;
-height:100%;
-background:var(--cyan);
-width:0;
+.question input[type=text],
+.question input[type=url],
+.question input[type=date],
+.question textarea,
+.question select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
 }
+.question textarea{min-height:85px;resize:vertical}
+.question-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+.question-options label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-weight:400;
+  color:var(--text);
+}
+.question-options input{width:auto}
+.q-help{font-size:12px;color:var(--muted);margin-top:7px}
 footer{
-background:var(--navy);
-color:white;
-padding:35px 7%;
-text-align:center;
-margin-top:50px;
+  background:var(--navy);
+  color:#c7d5e8;
+  padding:30px 0;
+  text-align:center;
+  font-size:13px;
+  line-height:1.8;
 }
-footer span{color:var(--cyan)}
-.small{font-size:12px;color:var(--muted)}
-@media(max-width:600px){
-.hero{padding:55px 7%}
-.card{padding:20px}
-header{padding:18px 5%}
+footer strong{color:white}
+@media(max-width:650px){
+  .form-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .panel{padding:19px}
+  .hero{padding:45px 0}
 }
 </style>
 </head>
@@ -166,532 +210,578 @@ header{padding:18px 5%}
 <body>
 
 <header>
-<div class="logo">DigiCraft <span>Studios.</span></div>
-<div class="nav-label">Client Portal</div>
+  <div class="container nav">
+    <div class="logo">DigiCraft <span>Studios.</span></div>
+    <small>Code. Create. Innovate.</small>
+  </div>
 </header>
 
 <section class="hero">
-<h1>Let's Build Something Amazing.</h1>
-<p>
-Your vision deserves professional execution.
-Choose a service, place your order and tell us
-exactly what you want us to create.
-</p>
-<button onclick="document.getElementById('orderSection').scrollIntoView({behavior:'smooth'})">
-START YOUR PROJECT
-</button>
+  <div class="container">
+    <span class="tag">CREATIVE DIGITAL SOLUTIONS</span>
+    <h1>Let's bring your <span>ideas to life.</span></h1>
+    <p>
+      Need a professional portfolio, company website, AI advertisement
+      or animation? Tell us what you need and let's build something
+      amazing together.
+    </p>
+    <a href="#order" style="display:inline-block;text-decoration:none">
+      <button class="btn btn-primary">ORDER A SERVICE →</button>
+    </a>
+  </div>
 </section>
 
-<main class="container">
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Choose the digital service that suits your project.</p>
+    </div>
 
-<!-- ORDER FORM -->
-<section id="orderSection" class="card">
-<h2>01. Place Your Order</h2>
-<p class="subtitle">
-Tell us who you are and select the service you want.
-Your project questionnaire will appear after your order.
-</p>
+    <div class="services">
+      <div class="service">
+        <h3>Portfolio Website</h3>
+        <div class="price">₦15,000</div>
+        <p>A professional website to showcase your skills, work and achievements.</p>
+      </div>
 
-<label>Full Name *</label>
-<input id="name" placeholder="Enter your full name">
+      <div class="service">
+        <h3>Company Website</h3>
+        <div class="price">₦35,000</div>
+        <p>Build your company's online presence and introduce your services.</p>
+      </div>
 
-<label>Email Address *</label>
-<input id="email" type="email" placeholder="Enter your email">
+      <div class="service">
+        <h3>AI Advertising</h3>
+        <div class="price">₦40,000</div>
+        <p>Creative AI-powered advertising videos for your business or product.</p>
+      </div>
 
-<label>Phone / WhatsApp Number *</label>
-<input id="phone" placeholder="+234...">
+      <div class="service">
+        <h3>AI Animation</h3>
+        <div class="price">₦25,000</div>
+        <p>Bring your stories, characters and ideas to life with AI animation.</p>
+      </div>
 
-<label>Company / Brand Name</label>
-<input id="business" placeholder="Your business name (optional)">
-
-<label>Select Your Service *</label>
-<select id="service" onchange="updatePrice()">
-<option value="">Choose a service</option>
-<option value="Portfolio Website">Portfolio Website</option>
-<option value="Company Website">Company Website</option>
-<option value="AI Advertising">AI Advertising</option>
-<option value="AI Animation">AI Animation</option>
-<option value="Website Uploading & Deployment">Website Uploading & Deployment</option>
-</select>
-
-<div class="price" id="priceBox">
-Select a service to see its starting price.
-</div>
-
-<label>Briefly describe what you want us to create *</label>
-<textarea id="description" placeholder="Give us a short description of your project..."></textarea>
-
-<button class="primary" id="orderBtn" onclick="placeOrder()">
-PLACE MY ORDER
-</button>
-
-<div id="orderMessage"></div>
+      <div class="service">
+        <h3>Website Uploading & Deployment</h3>
+        <div class="price">Contact us</div>
+        <p>Get your existing website uploaded and deployed online.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- SUCCESS AND CLIENT ID -->
-<section id="successSection" class="card hidden">
-<h2>02. Order Received!</h2>
+<section class="section" id="order">
+  <div class="container">
+    <div class="section-title">
+      <h2>Place Your Order</h2>
+      <p>Complete your details to get started.</p>
+    </div>
 
-<div class="notice success">
-Your order has been successfully received.
-Your unique Client ID has been generated.
-</div>
+    <div class="panel">
+      <h2>Customer Information</h2>
+      <p class="price-note">Fields marked * are required.</p>
 
-<div class="client-id">
-<span>Your Client ID</span>
-<strong id="clientId"></strong>
-<button class="secondary" onclick="copyClientId()">COPY CLIENT ID</button>
-<p class="small">Keep this ID safe. It identifies your project.</p>
-</div>
+      <form id="orderForm">
+        <div class="form-grid">
 
-<p class="subtitle">
-Now let's understand your project. Complete the questionnaire below
-so DigiCraft Studios can get started.
-</p>
+          <div class="field">
+            <label for="name">Full Name *</label>
+            <input id="name" required maxlength="100" placeholder="Your full name">
+          </div>
 
-<button class="primary" onclick="showQuestionnaire()">
-CONTINUE TO QUESTIONNAIRE
-</button>
+          <div class="field">
+            <label for="email">Email Address *</label>
+            <input id="email" type="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone / WhatsApp Number *</label>
+            <input id="phone" required placeholder="Your phone number">
+          </div>
+
+          <div class="field">
+            <label for="business">Business / Brand Name</label>
+            <input id="business" placeholder="Your business or personal brand">
+          </div>
+
+          <div class="field full">
+            <label for="service">Select a Service *</label>
+            <select id="service" required>
+              <option value="">Choose a service</option>
+              <option>Portfolio Website</option>
+              <option>Company Website</option>
+              <option>AI Advertising</option>
+              <option>AI Animation</option>
+              <option>Website Uploading & Deployment</option>
+            </select>
+            <div id="priceNote" class="price-note">Select a service to see its price.</div>
+          </div>
+
+          <div class="field full">
+            <label for="description">Briefly Describe Your Project *</label>
+            <textarea id="description" required placeholder="Tell us what you want us to create..."></textarea>
+          </div>
+
+        </div>
+
+        <div id="orderError" class="notice error hidden"></div>
+
+        <button type="submit" id="orderButton" class="btn btn-primary">
+          SUBMIT ORDER →
+        </button>
+      </form>
+    </div>
+
+    <!-- ORDER SUCCESS -->
+    <div id="successSection" class="panel hidden">
+      <div class="success-box">
+        <h2>🎉 Your order has been received!</h2>
+        <p>Your Client ID is:</p>
+        <div id="clientIdDisplay" class="client-id"></div>
+        <button class="btn btn-secondary" onclick="copyClientId()">Copy Client ID</button>
+        <p><strong>Please keep your Client ID safe.</strong> You will need it to find your order again.</p>
+      </div>
+
+      <div class="notice info">
+        Your service-specific project questionnaire is ready below.
+        Please complete it so we can understand exactly what you need.
+      </div>
+
+      <button class="btn btn-primary" onclick="document.getElementById('questionnaireSection').scrollIntoView({behavior:'smooth'})">
+        COMPLETE PROJECT QUESTIONNAIRE ↓
+      </button>
+    </div>
+
+    <!-- QUESTIONNAIRE -->
+    <div id="questionnaireSection" class="panel hidden">
+      <h2 id="questionnaireTitle">Project Questionnaire</h2>
+      <p class="price-note" id="questionnaireDescription"></p>
+
+      <form id="questionnaireForm">
+        <div id="questionFields"></div>
+        <div id="questionError" class="notice error hidden"></div>
+        <button type="submit" id="questionButton" class="btn btn-primary">
+          SUBMIT QUESTIONNAIRE →
+        </button>
+      </form>
+
+      <div id="questionSuccess" class="notice info hidden">
+        Your questionnaire has been submitted successfully. Thank you!
+      </div>
+    </div>
+
+    <!-- RETURNING CUSTOMER -->
+    <div class="panel">
+      <h2>Already Placed an Order?</h2>
+      <p class="price-note">Enter your Client ID to continue your project questionnaire.</p>
+
+      <div class="field">
+        <label for="returnId">Your Client ID</label>
+        <input id="returnId" placeholder="Example: DCS-20261215-XXXXXXXX">
+      </div>
+
+      <button class="btn btn-secondary" id="lookupButton" onclick="lookupOrder()">
+        FIND MY ORDER
+      </button>
+
+      <div id="lookupMessage" class="notice hidden"></div>
+    </div>
+
+  </div>
 </section>
-
-<!-- QUESTIONNAIRE -->
-<section id="questionnaireSection" class="card hidden">
-<h2>03. Your Project Questionnaire</h2>
-<p class="subtitle" id="questionnaireIntro">
-Answer the questions about your selected service.
-</p>
-
-<div class="progress"><span id="progressBar"></span></div>
-<div id="questionsContainer"></div>
-
-<button class="primary" id="questionnaireBtn" onclick="submitQuestionnaire()">
-SUBMIT PROJECT DETAILS
-</button>
-
-<div id="questionnaireMessage"></div>
-</section>
-
-<!-- RETURNING CLIENT -->
-<section class="card" id="returnSection">
-<h2>Already placed an order?</h2>
-<p class="subtitle">
-Return to complete your project questionnaire using your Client ID.
-</p>
-<label>Your Client ID</label>
-<input id="returnClientId" placeholder="DCS-20261215-XXXXXXXX">
-<button class="primary" onclick="returnToQuestionnaire()">
-FIND MY ORDER
-</button>
-<div id="returnMessage"></div>
-</section>
-
-</main>
 
 <footer>
-<strong>DigiCraft Studios</strong><br>
-<span>Code. Create. Innovate.</span>
-<p class="small">© 2026 DigiCraft Studios. All rights reserved.</p>
+  <div class="container">
+    <strong>DigiCraft Studios</strong><br>
+    Code. Create. Innovate.<br>
+    Creative digital solutions for ambitious ideas.
+  </div>
 </footer>
 
 <script>
+/*************************************************
+ API CONFIGURATION
+*************************************************/
 
-/**************************************************
- CONFIGURATION
-**************************************************/
-
-// Paste your deployed Google Apps Script Web App URL.
-const API_URL = "https://script.google.com/macros/s/AKfycbxHxWCdrmBHLYdbm-Y6BpT-HMg50BJDYxsNvzEDhkZgHU8wxzpFGnKsT9Ck49ORHHvj/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbwIq1fknW61_Db-9QV9_owVvR31mlYM-_ZNJDSH07eRdaSCCzFkiCKkvi33q2yN5prZ/exec";
 
 const PRICES = {
-"Portfolio Website":15000,
-"Company Website":35000,
-"AI Advertising":40000,
-"AI Animation":25000,
-"Website Uploading & Deployment":"Contact for price"
+  "Portfolio Website": "₦15,000",
+  "Company Website": "₦35,000",
+  "AI Advertising": "₦40,000",
+  "AI Animation": "₦25,000",
+  "Website Uploading & Deployment": "Contact for price"
 };
+
+let currentClientId = "";
+let currentService = "";
+
+/*************************************************
+ SERVICE QUESTIONNAIRES
+*************************************************/
 
 const QUESTIONS = {
 
-"Portfolio Website":[
-{label:"What is your profession or occupation?",key:"profession",type:"text",required:true},
-{label:"What name should appear on your portfolio?",key:"portfolioName",type:"text",required:true},
-{label:"Do you have a professional profile photo?",key:"profilePhoto",type:"select",options:["Yes","No","I will provide one later"]},
-{label:"Which sections do you want?",key:"sections",type:"checks",options:["Home","About Me","Skills","Services","Projects","Testimonials","Contact"]},
-{label:"Describe your skills and experience.",key:"skills",type:"textarea"},
-{label:"Do you have previous projects to showcase?",key:"projects",type:"textarea"},
-{label:"What colours do you prefer?",key:"colors",type:"text"},
-{label:"Share your social media links.",key:"social",type:"textarea"},
-{label:"Do you have a domain name?",key:"domain",type:"select",options:["Yes","No","I need help getting one"]}
+"Portfolio Website": [
+  {id:"portfolioName",label:"What name should appear on your portfolio?",type:"text",required:true},
+  {id:"profession",label:"What is your profession or area of expertise?",type:"text",required:true},
+  {id:"headline",label:"What short introduction should visitors see?",type:"textarea"},
+  {id:"skills",label:"List your skills and experience.",type:"textarea",required:true},
+  {id:"projects",label:"Describe the projects or work you want to showcase.",type:"textarea"},
+  {id:"sections",label:"Which sections should your portfolio contain?",type:"checks",options:["Home","About Me","Skills","Projects","Services","Testimonials","Contact","Resume / CV"]},
+  {id:"social",label:"Provide your social media links.",type:"textarea"},
+  {id:"profilePhoto",label:"Do you have a profile photo ready?",type:"select",options:["Yes","No","I will provide it later"]},
+  {id:"colors",label:"What colours would you like?",type:"text"},
+  {id:"design",label:"What design style do you prefer?",type:"select",options:["Modern and professional","Minimalist","Creative and colourful","Dark and futuristic","Let DigiCraft decide"]},
+  {id:"domain",label:"Do you already have a domain name?",type:"text"}
 ],
 
-"Company Website":[
-{label:"What is your company name?",key:"companyName",type:"text",required:true},
-{label:"What does your company do?",key:"companyDescription",type:"textarea",required:true},
-{label:"Which pages do you need?",key:"pages",type:"checks",options:["Home","About Us","Services","Products","Gallery","Blog","Contact","Testimonials"]},
-{label:"Do you have a company logo?",key:"logo",type:"select",options:["Yes","No","Need one designed"]},
-{label:"Do you need a contact form?",key:"contactForm",type:"select",options:["Yes","No"]},
-{label:"Do you have company images?",key:"images",type:"select",options:["Yes","No","Will provide later"]},
-{label:"Do you have a domain name?",key:"domain",type:"select",options:["Yes","No","Need assistance"]},
-{label:"Describe your preferred website design.",key:"design",type:"textarea"}
+"Company Website": [
+  {id:"companyName",label:"What is your company's name?",type:"text",required:true},
+  {id:"industry",label:"What industry does your company operate in?",type:"text",required:true},
+  {id:"companyDescription",label:"Describe your company and what it does.",type:"textarea",required:true},
+  {id:"audience",label:"Who are your target customers?",type:"textarea",required:true},
+  {id:"pages",label:"Which pages should the website contain?",type:"checks",options:["Home","About Us","Services","Products","Portfolio","Testimonials","Blog","Contact"]},
+  {id:"features",label:"What features do you need?",type:"checks",options:["WhatsApp button","Contact form","Image gallery","Booking system","Product catalogue","Newsletter","Google Maps","Customer testimonials"]},
+  {id:"logo",label:"Do you have a company logo?",type:"select",options:["Yes","No","I need one designed"]},
+  {id:"colors",label:"What are your company colours?",type:"text"},
+  {id:"design",label:"Preferred website design?",type:"select",options:["Modern professional","Luxury","Minimalist","Corporate","Creative","Let DigiCraft decide"]},
+  {id:"domain",label:"Do you already own a domain name?",type:"text"},
+  {id:"contactDetails",label:"What contact details should appear on the website?",type:"textarea"}
 ],
 
-"AI Advertising":[
-{label:"What product or service are we advertising?",key:"product",type:"textarea",required:true},
-{label:"Who is your target audience?",key:"audience",type:"text"},
-{label:"What is your main advertising message?",key:"message",type:"textarea",required:true},
-{label:"Do you have product images or a logo?",key:"assets",type:"select",options:["Yes","No","Will provide later"]},
-{label:"What voice style do you prefer?",key:"voice",type:"select",options:["Male","Female","No voiceover","Let DigiCraft decide"]},
-{label:"What language should the advert use?",key:"language",type:"text"},
-{label:"Where will you publish the advert?",key:"platform",type:"checks",options:["Instagram","TikTok","YouTube","Facebook","WhatsApp","Other"]},
-{label:"What call-to-action should appear?",key:"cta",type:"text"}
+"AI Advertising": [
+  {id:"product",label:"What product or service are we advertising?",type:"text",required:true},
+  {id:"productDescription",label:"Describe the product or service.",type:"textarea",required:true},
+  {id:"audience",label:"Who is your target audience?",type:"text",required:true},
+  {id:"advertMessage",label:"What message should the advert communicate?",type:"textarea",required:true},
+  {id:"advertStyle",label:"What advertising style do you prefer?",type:"select",options:["Cinematic","Realistic","Luxury commercial","Funny and entertaining","Storytelling","Professional corporate"]},
+  {id:"duration",label:"Preferred video duration?",type:"select",options:["30 seconds","60 seconds","1 minute","Other / Discuss with me"]},
+  {id:"voice",label:"Do you want voice-over?",type:"select",options:["Male voice","Female voice","No voice-over","Let DigiCraft decide"]},
+  {id:"language",label:"Preferred language?",type:"text",required:true},
+  {id:"platform",label:"Where will you publish the advert?",type:"checks",options:["Instagram","TikTok","YouTube","Facebook","WhatsApp","Website","Other"]},
+  {id:"materials",label:"Do you have product photos, videos or a logo?",type:"textarea"},
+  {id:"callToAction",label:"What should viewers do after watching?",type:"text"}
 ],
 
-"AI Animation":[
-{label:"What story should the animation tell?",key:"story",type:"textarea",required:true},
-{label:"Who are the main characters?",key:"characters",type:"textarea"},
-{label:"What animation style do you prefer?",key:"animationStyle",type:"select",options:["3D Animation","2D Animation","Realistic Cinematic","Cartoon","Let DigiCraft decide"]},
-{label:"How long should the animation be?",key:"duration",type:"select",options:["30 seconds","1 minute","2-3 minutes","5 minutes","Other"]},
-{label:"Do you need voiceovers?",key:"voiceover",type:"select",options:["Yes","No","Not sure"]},
-{label:"Do you already have a script?",key:"script",type:"select",options:["Yes","No","I need help writing one"]},
-{label:"Describe the scenes you imagine.",key:"scenes",type:"textarea"}
+"AI Animation": [
+  {id:"story",label:"What is the animation about?",type:"textarea",required:true},
+  {id:"characters",label:"Describe the characters you want.",type:"textarea"},
+  {id:"animationStyle",label:"Choose your preferred animation style.",type:"select",options:["3D cartoon","Realistic 3D","Pixar-inspired original style","Anime","Educational animation","Cinematic","Other"]},
+  {id:"duration",label:"How long should the animation be?",type:"select",options:["30 seconds","1 minute","2 minutes","5 minutes","Other / Discuss with me"]},
+  {id:"audience",label:"Who is the animation for?",type:"text"},
+  {id:"voice",label:"Do you need voice-over?",type:"select",options:["Male voice","Female voice","Multiple characters","No voice-over","Let DigiCraft decide"]},
+  {id:"language",label:"Which language should be used?",type:"text"},
+  {id:"script",label:"Do you already have a script?",type:"select",options:["Yes, I have a complete script","I have an idea only","I need help writing the script"]},
+  {id:"scenes",label:"Describe any important scenes or events.",type:"textarea"},
+  {id:"references",label:"Share links to examples or reference videos, if available.",type:"textarea"}
 ],
 
-"Website Uploading & Deployment":[
-{label:"Where is your website currently hosted?",key:"host",type:"text",required:true},
-{label:"Do you own a domain name?",key:"domain",type:"select",options:["Yes","No","Not sure"]},
-{label:"Do you already have hosting?",key:"hosting",type:"select",options:["Yes","No","Not sure"]},
-{label:"Is your website ready for deployment?",key:"ready",type:"select",options:["Yes","No","Needs some changes"]},
-{label:"What technology was used to build it?",key:"technology",type:"text"},
-{label:"Do you have access to your hosting account?",key:"access",type:"select",options:["Yes","No","Need help"]},
-{label:"Provide your website files or project details.",key:"files",type:"textarea"}
+"Website Uploading & Deployment": [
+  {id:"websiteReady",label:"Is your website already built?",type:"select",options:["Yes, it is complete","It is partially complete","I need help fixing it"]},
+  {id:"technology",label:"What technology was used to build the website?",type:"text"},
+  {id:"hosting",label:"Do you already have hosting?",type:"select",options:["Yes","No","I am not sure"]},
+  {id:"domain",label:"Do you already have a domain name?",type:"text"},
+  {id:"domainName",label:"What is your domain name, if available?",type:"text"},
+  {id:"websiteFiles",label:"Where are your website files currently stored?",type:"text"},
+  {id:"platform",label:"Where would you like your website deployed?",type:"select",options:["Netlify","Vercel","GitHub Pages","Traditional hosting","I need a recommendation"]},
+  {id:"requirements",label:"Describe what you need us to do.",type:"textarea",required:true}
 ]
 
 };
 
-/**************************************************
- STATE
-**************************************************/
+/*************************************************
+ API REQUEST
+*************************************************/
 
-let currentClientId="";
-let currentService="";
-let currentQuestions=[];
-let currentOrder=null;
-let questionnaireAnswers={};
+async function api(action,extra={}) {
+  const response = await fetch(API_URL,{
+    method:"POST",
+    body:JSON.stringify({action,...extra})
+  });
 
-/**************************************************
- API CONNECTION
-**************************************************/
+  const result = await response.json();
 
-async function api(action,data={}){
+  if(!result.success){
+    throw new Error(result.message || "Something went wrong.");
+  }
 
-if(API_URL.includes("YOUR_GOOGLE")){
-throw new Error("Please configure your Google Apps Script URL.");
+  return result;
 }
 
-const response=await fetch(API_URL,{
-method:"POST",
-body:JSON.stringify({
-action,
-...data
-})
-});
-
-const result=await response.json();
-
-if(!result.success){
-throw new Error(result.message||"Request failed.");
-}
-
-return result;
-}
-
-/**************************************************
- PRICE DISPLAY
-**************************************************/
-
-function updatePrice(){
-
-const service=document.getElementById("service").value;
-const box=document.getElementById("priceBox");
-
-if(!service){
-box.textContent="Select a service to see its starting price.";
-return;
-}
-
-const price=PRICES[service];
-
-box.textContent=typeof price==="number"
-?"Starting price: ₦"+price.toLocaleString("en-NG")
-:"Price: Contact DigiCraft Studios";
-}
-
-/**************************************************
- PLACE ORDER FIRST
-**************************************************/
-
-async function placeOrder(){
-
-const name=value("name");
-const email=value("email");
-const phone=value("phone");
-const service=value("service");
-const description=value("description");
-
-if(!name||!email||!phone||!service||!description){
-showMessage("orderMessage","Please complete all required fields.",true);
-return;
-}
-
-if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-showMessage("orderMessage","Please enter a valid email.",true);
-return;
-}
-
-const btn=document.getElementById("orderBtn");
-
-btn.disabled=true;
-btn.textContent="SUBMITTING ORDER...";
-
-try{
-
-const result=await api("createOrder",{
-name,
-email,
-phone,
-business:value("business"),
-service,
-description
-});
-
-currentClientId=result.clientId||result.orderId;
-currentService=service;
-
-if(!currentClientId){
-throw new Error("No Client ID returned by server.");
-}
-
-document.getElementById("clientId").textContent=currentClientId;
-
-document.getElementById("successSection").classList.remove("hidden");
-document.getElementById("questionnaireSection").classList.remove("hidden");
-document.getElementById("returnSection").classList.add("hidden");
-
-renderQuestionnaire();
-
-document.getElementById("successSection").scrollIntoView({behavior:"smooth"});
-
-btn.textContent="ORDER SUBMITTED";
-
-}catch(error){
-showMessage("orderMessage",error.message,true);
-btn.disabled=false;
-btn.textContent="PLACE MY ORDER";
-}
-
-}
-
-/**************************************************
- BUILD SERVICE-SPECIFIC QUESTIONNAIRE
-**************************************************/
-
-function showQuestionnaire(){
-
-document.getElementById("questionnaireSection").classList.remove("hidden");
-
-document.getElementById("questionnaireSection")
-.scrollIntoView({behavior:"smooth"});
-}
-
-function renderQuestionnaire(){
-
-currentQuestions=QUESTIONS[currentService]||[];
-questionnaireAnswers={};
-
-document.getElementById("questionnaireIntro").textContent=
-"Complete the questions for your "+currentService+" project. Your Client ID is "+currentClientId+".";
-
-const container=document.getElementById("questionsContainer");
-
-container.innerHTML=currentQuestions.map((q,index)=>{
-
-let field="";
-
-if(q.type==="textarea"){
-field=`<textarea id="q_${index}" placeholder="Enter your answer..."></textarea>`;
-}
-else if(q.type==="select"){
-field=`<select id="q_${index}">
-<option value="">Select an answer</option>
-${q.options.map(x=>`<option value="${escapeHTML(x)}">${escapeHTML(x)}</option>`).join("")}
-</select>`;
-}
-else if(q.type==="checks"){
-field=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px">
-${q.options.map(x=>`
-<label style="display:flex;align-items:center;gap:8px;font-weight:normal;margin:5px 0">
-<input type="checkbox" name="q_${index}" value="${escapeHTML(x)}" style="width:auto">
-${escapeHTML(x)}
-</label>`).join("")}
-</div>`;
-}
-else{
-field=`<input id="q_${index}" placeholder="Your answer...">`;
-}
-
-return `
-<div class="question">
-<label>${index+1}. ${escapeHTML(q.label)} ${q.required?"*":""}</label>
-${field}
-</div>`;
-
-}).join("");
-
-}
-
-/**************************************************
- SUBMIT QUESTIONNAIRE
-**************************************************/
-
-async function submitQuestionnaire(){
-
-const answers={};
-
-for(let i=0;i<currentQuestions.length;i++){
-
-const q=currentQuestions[i];
-let answer;
-
-if(q.type==="checks"){
-answer=Array.from(
-document.querySelectorAll(`input[name="q_${i}"]:checked`)
-).map(el=>el.value).join(", ");
-}else{
-answer=document.getElementById("q_"+i).value.trim();
-}
-
-if(q.required&&!answer){
-alert("Please answer: "+q.label);
-return;
-}
-
-answers[q.key]=answer;
-}
-
-const btn=document.getElementById("questionnaireBtn");
-btn.disabled=true;
-btn.textContent="SAVING YOUR ANSWERS...";
-
-try{
-
-// Save original questionnaire fields.
-const common={
-clientId:currentClientId,
-business:answers.companyName||answers.portfolioName||value("business"),
-audience:answers.audience||"",
-colors:answers.colors||"",
-style:answers.animationStyle||answers.design||"",
-features:JSON.stringify(answers),
-instructions:"Service: "+currentService+
-"\nAdditional questionnaire answers: "+JSON.stringify(answers)
-};
-
-await api("updateQuestionnaire",common);
-
-showMessage(
-"questionnaireMessage",
-"Your questionnaire has been submitted successfully! DigiCraft Studios now has your project requirements.",
-false
-);
-
-btn.textContent="QUESTIONNAIRE SUBMITTED";
-
-document.getElementById("questionnaireSection")
-.scrollIntoView({behavior:"smooth"});
-
-}catch(error){
-showMessage("questionnaireMessage",error.message,true);
-btn.disabled=false;
-btn.textContent="SUBMIT PROJECT DETAILS";
-}
-
-}
-
-/**************************************************
- RETURNING CLIENT
-**************************************************/
-
-async function returnToQuestionnaire(){
-
-const id=value("returnClientId");
-
-if(!id){
-showMessage("returnMessage","Please enter your Client ID.",true);
-return;
-}
-
-try{
-
-const result=await api("getOrderByClientId",{
-clientId:id
-});
-
-currentClientId=id;
-currentService=result.order.service;
-currentOrder=result.order;
-
-if(!QUESTIONS[currentService]){
-throw new Error("No questionnaire is available for this service.");
-}
-
-document.getElementById("clientId").textContent=id;
-document.getElementById("successSection").classList.remove("hidden");
-document.getElementById("questionnaireSection").classList.remove("hidden");
-document.getElementById("returnSection").classList.add("hidden");
-
-renderQuestionnaire();
-
-document.getElementById("successSection")
-.scrollIntoView({behavior:"smooth"});
-
-}catch(error){
-showMessage("returnMessage",error.message,true);
-}
-
-}
-
-/**************************************************
- UTILITIES
-**************************************************/
+/*************************************************
+ GENERAL HELPERS
+*************************************************/
 
 function value(id){
-return document.getElementById(id).value.trim();
+  return document.getElementById(id).value.trim();
+}
+
+function showMessage(id,message,type="info"){
+  const box=document.getElementById(id);
+  box.textContent=message;
+  box.className="notice "+type;
+  box.classList.remove("hidden");
+}
+
+function hideMessage(id){
+  document.getElementById(id).classList.add("hidden");
 }
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",
-'"':"&quot;","'":"&#39;"
-})[c]);
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[char]);
 }
 
-function showMessage(id,message,error){
-const box=document.getElementById(id);
-box.className="notice "+(error?"error":"success");
-box.textContent=message;
-}
+/*************************************************
+ SERVICE PRICE
+*************************************************/
+
+document.getElementById("service").addEventListener("change",function(){
+  const service=this.value;
+  document.getElementById("priceNote").textContent=
+    PRICES[service] ? "Service price: "+PRICES[service] : "Select a service to see its price.";
+});
+
+/*************************************************
+ CREATE CUSTOMER ORDER
+*************************************************/
+
+document.getElementById("orderForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  hideMessage("orderError");
+
+  const button=document.getElementById("orderButton");
+  button.disabled=true;
+  button.textContent="SUBMITTING ORDER...";
+
+  try{
+    const service=value("service");
+
+    const result=await api("createOrder",{
+      name:value("name"),
+      email:value("email"),
+      phone:value("phone"),
+      business:value("business"),
+      service:service,
+      description:value("description")
+    });
+
+    currentClientId=result.clientId || result.orderId;
+    currentService=service;
+
+    if(!currentClientId){
+      throw new Error("The order was created, but the Client ID was not returned. Contact DigiCraft Studios.");
+    }
+
+    document.getElementById("clientIdDisplay").textContent=currentClientId;
+    document.getElementById("successSection").classList.remove("hidden");
+    document.getElementById("questionnaireSection").classList.remove("hidden");
+
+    renderQuestionnaire(service);
+
+    document.getElementById("successSection").scrollIntoView({behavior:"smooth"});
+
+  }catch(error){
+    showMessage("orderError",error.message,"error");
+  }finally{
+    button.disabled=false;
+    button.textContent="SUBMIT ORDER →";
+  }
+});
+
+/*************************************************
+ COPY CLIENT ID
+*************************************************/
 
 async function copyClientId(){
-
-try{
-await navigator.clipboard.writeText(currentClientId);
-alert("Client ID copied successfully!");
-}catch(e){
-alert("Your Client ID is: "+currentClientId);
+  try{
+    await navigator.clipboard.writeText(currentClientId);
+    alert("Client ID copied successfully!");
+  }catch(e){
+    alert("Please copy your Client ID manually: "+currentClientId);
+  }
 }
 
+/*************************************************
+ BUILD QUESTIONNAIRE
+*************************************************/
+
+function renderQuestionnaire(service){
+  const questions=QUESTIONS[service]||[];
+  const container=document.getElementById("questionFields");
+
+  document.getElementById("questionnaireTitle").textContent=service+" Questionnaire";
+  document.getElementById("questionnaireDescription").textContent=
+    "Answer these questions to help us understand your "+service.toLowerCase()+" project.";
+
+  container.innerHTML=questions.map(q=>{
+    let control="";
+
+    if(q.type==="textarea"){
+      control=`<textarea id="q_${q.id}" ${q.required?"required":""} placeholder="Your answer..."></textarea>`;
+    }
+
+    else if(q.type==="select"){
+      control=`<select id="q_${q.id}" ${q.required?"required":""}>
+        <option value="">Choose an answer</option>
+        ${q.options.map(option=>`<option value="${escapeHTML(option)}">${escapeHTML(option)}</option>`).join("")}
+      </select>`;
+    }
+
+    else if(q.type==="checks"){
+      control=`<div class="question-options">
+        ${q.options.map((option,index)=>`
+          <label>
+            <input type="checkbox" name="q_${q.id}" value="${escapeHTML(option)}">
+            ${escapeHTML(option)}
+          </label>
+        `).join("")}
+      </div>`;
+    }
+
+    else{
+      control=`<input type="text" id="q_${q.id}" ${q.required?"required":""} placeholder="Your answer...">`;
+    }
+
+    return `
+      <div class="question">
+        <label>${escapeHTML(q.label)}${q.required?" *":""}</label>
+        ${control}
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("questionSuccess").classList.add("hidden");
+  document.getElementById("questionnaireForm").reset();
 }
 
+/*************************************************
+ COLLECT QUESTIONNAIRE ANSWERS
+*************************************************/
+
+function collectAnswers(service){
+  const questions=QUESTIONS[service]||[];
+  const answers={};
+
+  questions.forEach(q=>{
+    if(q.type==="checks"){
+      answers[q.id]=Array.from(
+        document.querySelectorAll(`input[name="q_${q.id}"]:checked`)
+      ).map(input=>input.value);
+    }else{
+      const element=document.getElementById("q_"+q.id);
+      answers[q.id]=element ? element.value.trim() : "";
+    }
+  });
+
+  return answers;
+}
+
+/*************************************************
+ SUBMIT QUESTIONNAIRE
+*************************************************/
+
+document.getElementById("questionnaireForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  hideMessage("questionError");
+
+  if(!currentClientId || !currentService){
+    showMessage("questionError","Your Client ID or service is missing. Find your order again below.","error");
+    return;
+  }
+
+  const button=document.getElementById("questionButton");
+  button.disabled=true;
+  button.textContent="SAVING ANSWERS...";
+
+  try{
+    const answers=collectAnswers(currentService);
+
+    const common={
+      clientId:currentClientId,
+      business:answers.companyName||answers.portfolioName||value("business"),
+      budget:answers.budget||"",
+      audience:answers.audience||"",
+      colors:answers.colors||"",
+      style:answers.animationStyle||answers.advertStyle||answers.design||"",
+      features:JSON.stringify(answers),
+      deadline:answers.deadline||"",
+      instructions:
+        "Service: "+currentService+
+        "\nQuestionnaire Answers:\n"+JSON.stringify(answers,null,2)
+    };
+
+    await api("updateQuestionnaire",common);
+
+    document.getElementById("questionSuccess").textContent=
+      "Your "+currentService+" questionnaire has been submitted successfully. Thank you for choosing DigiCraft Studios!";
+
+    document.getElementById("questionSuccess").classList.remove("hidden");
+    document.getElementById("questionSuccess").scrollIntoView({behavior:"smooth"});
+
+    button.textContent="QUESTIONNAIRE SUBMITTED";
+
+  }catch(error){
+    showMessage("questionError",error.message,"error");
+    button.disabled=false;
+    button.textContent="SUBMIT QUESTIONNAIRE →";
+  }
+});
+
+/*************************************************
+ RETURNING CUSTOMER LOOKUP
+*************************************************/
+
+async function lookupOrder(){
+  const id=value("returnId");
+  hideMessage("lookupMessage");
+
+  if(!id){
+    showMessage("lookupMessage","Please enter your Client ID.","error");
+    return;
+  }
+
+  const button=document.getElementById("lookupButton");
+  button.disabled=true;
+  button.textContent="SEARCHING...";
+
+  try{
+    const result=await api("getOrderByClientId",{clientId:id});
+    const order=result.order;
+
+    if(!order || !order.service || !QUESTIONS[order.service]){
+      throw new Error("We could not identify the service attached to this order.");
+    }
+
+    currentClientId=id;
+    currentService=order.service;
+
+    document.getElementById("clientIdDisplay").textContent=id;
+    document.getElementById("successSection").classList.remove("hidden");
+    document.getElementById("questionnaireSection").classList.remove("hidden");
+
+    renderQuestionnaire(currentService);
+
+    showMessage("lookupMessage",
+      "Order found! Service: "+order.service+
+      ". You can complete the questionnaire below.",
+      "info"
+    );
+
+    document.getElementById("questionnaireSection").scrollIntoView({behavior:"smooth"});
+
+  }catch(error){
+    showMessage("lookupMessage",error.message,"error");
+  }finally{
+    button.disabled=false;
+    button.textContent="FIND MY ORDER";
+  }
+}
 </script>
+
 </body>
 </html>
